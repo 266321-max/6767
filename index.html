@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>67</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101014;
+  color: white;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+.app {
+  width: 100%;
+  max-width: 650px;
+  padding: 25px;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+.logo {
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  background: #a7ff35;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 1000;
+  transform: rotate(-5deg);
+}
+h1 { margin: 0; font-size: 30px; }
+.status { color: #a7ff35; font-size: 12px; margin-top: 5px; }
+.chat {
+  margin-top: 25px;
+  height: 55vh;
+  min-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.message {
+  padding: 13px 17px;
+  border-radius: 17px;
+  max-width: 80%;
+  line-height: 1.5;
+}
+.bot {
+  background: #25252d;
+  align-self: flex-start;
+}
+.user {
+  background: #a7ff35;
+  color: #111;
+  align-self: flex-end;
+}
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #444;
+  background: #25252d;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 0 22px;
+  background: #a7ff35;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+footer {
+  text-align: center;
+  color: #666;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">67</div>
+    <div>
+      <h1>67</h1>
+      <div class="status">● ONLINE · 67 MODE</div>
+    </div>
+  </header>
+
+  <div class="chat" id="chat">
+    <div class="message bot">안녕! 나는 67이야. 무엇이든 입력해 봐!</div>
+  </div>
+
+  <div class="input-area">
+    <input id="userInput" placeholder="67에게 메시지 보내기..."
+      onkeydown="if(event.key==='Enter') sendMessage()">
+    <button onclick="sendMessage()">전송</button>
+  </div>
+
+  <footer>67 · JUST 67</footer>
+</div>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("userInput");
+  const chat = document.getElementById("chat");
+  const value = input.value.trim();
+
+  if (!value) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = value;
+  chat.appendChild(userMessage);
+
+  const botMessage = document.createElement("div");
+  botMessage.className = "message bot";
+  botMessage.textContent = "6767";
+  chat.appendChild(botMessage);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
